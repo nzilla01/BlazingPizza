@@ -1,0 +1,16 @@
+@*
+    Exercise 3: Added DefaultLayout="typeof(MainLayout)" to RouteView.
+    Now every page automatically uses MainLayout without needing @layout directives.
+    Also added Layout="typeof(MainLayout)" to LayoutView so the NotFound page
+    gets the same nav/footer as the rest of the app.
+*@
+<Router AppAssembly="@typeof(Program).Assembly" PreferExactMatches="@true">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(MainLayout)">
+            <div class="main">Sorry, there's nothing at this address.</div>
+        </LayoutView>
+    </NotFound>
+</Router>
